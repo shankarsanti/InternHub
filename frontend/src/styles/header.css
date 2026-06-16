@@ -1,0 +1,27 @@
+/* ====================================================
+   HEADER — Glassmorphic Sticky Navbar
+   ==================================================== */
+
+/* Legacy navbar override for MUI AppBar */
+.MuiAppBar-root {
+  background: rgba(15, 23, 42, 0.92) !important;
+  backdrop-filter: blur(16px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.8) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: none !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Navbar - Responsive */
+@media (max-width: 991.98px) {
+  .MuiToolbar-root {
+    min-height: 56px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .MuiToolbar-root {
+    min-height: 52px !important;
+    padding: 0 12px !important;
+  }
+}

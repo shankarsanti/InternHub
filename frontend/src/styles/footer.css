@@ -1,0 +1,223 @@
+/* ===================================================
+   Footer — Compact Premium Design
+   Small footprint · All info · Modern aesthetic
+   =================================================== */
+
+.footer-compact {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Inter', sans-serif;
+  margin-top: auto;
+  border-top: 1px solid rgba(99, 102, 241, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle ambient glow */
+.footer-compact::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 120px;
+  background: radial-gradient(ellipse, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ---- Main Row ---- */
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 28px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Brand */
+.fc-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+  flex-shrink: 0;
+}
+
+.fc-logo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.fc-tagline {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.2px;
+}
+
+/* ---- Nav Links ---- */
+.fc-links {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  justify-content: center;
+}
+
+.fc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fc-group-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(99, 102, 241, 0.8);
+  margin-bottom: 2px;
+}
+
+.fc-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fc-group-items a {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 2px 0;
+  transition: color 0.2s, transform 0.2s;
+  display: inline-block;
+}
+
+.fc-group-items a:hover {
+  color: #818cf8;
+  transform: translateX(3px);
+}
+
+/* ---- Socials ---- */
+.fc-socials {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.fc-social {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fc-social:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+/* ---- Bottom Strip ---- */
+.fc-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.fc-bottom strong {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.fc-bottom-links a {
+  color: rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.fc-bottom-links a:hover {
+  color: #818cf8;
+}
+
+.fc-dot {
+  margin: 0 6px;
+  color: rgba(255, 255, 255, 0.15);
+}
+
+/* ===================================================
+   Responsive
+   =================================================== */
+@media (max-width: 900px) {
+  .footer-inner {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .fc-links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 24px;
+  }
+
+  .fc-brand {
+    flex: 1;
+  }
+
+  .fc-socials {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px 10px;
+    gap: 14px;
+  }
+
+  .fc-links {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .fc-group {
+    min-width: 120px;
+  }
+
+  .fc-socials {
+    align-self: flex-start;
+  }
+
+  .fc-bottom {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+    padding: 8px 20px;
+  }
+}

@@ -1,0 +1,440 @@
+/* ============================================
+   ATTENDANCE MODULE — PREMIUM DARK THEME
+   ============================================ */
+
+.att-page {
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Inter','Segoe UI',system-ui,sans-serif;
+}
+
+.att-header {
+  margin-bottom: 32px;
+}
+
+.att-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.att-header p {
+  color: rgba(255,255,255,0.5);
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ============================================
+   CHECK-IN / CHECK-OUT HERO
+   ============================================ */
+.att-checkin-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.att-clock-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.att-clock-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(96,165,250,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.att-live-time {
+  font-size: 48px;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+  margin-bottom: 4px;
+}
+
+.att-live-date {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 24px;
+}
+
+.att-checkin-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .3s ease;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.att-checkin-btn.checkin {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+}
+
+.att-checkin-btn.checkin:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(16,185,129,0.35);
+}
+
+.att-checkin-btn.checkout {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+}
+
+.att-checkin-btn.checkout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(239,68,68,0.35);
+}
+
+.att-checkin-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.att-checkin-btn.done {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.4);
+}
+
+/* Today Status Card */
+.att-today-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.att-today-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.4);
+  margin: 0 0 20px;
+  font-weight: 700;
+}
+
+.att-today-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.att-today-row:last-child {
+  border-bottom: none;
+}
+
+.att-today-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+
+.att-today-label .icon {
+  font-size: 18px;
+}
+
+.att-today-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.att-today-value.success { color: #34d399; }
+.att-today-value.warning { color: #fbbf24; }
+.att-today-value.info { color: #60a5fa; }
+
+/* ============================================
+   SUMMARY STATS
+   ============================================ */
+.att-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.att-stat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  transition: all .3s ease;
+}
+
+.att-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.att-stat-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.att-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.att-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.4);
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.att-stat-card.present .att-stat-value { color: #34d399; }
+.att-stat-card.absent .att-stat-value { color: #f87171; }
+.att-stat-card.late .att-stat-value { color: #fbbf24; }
+.att-stat-card.hours .att-stat-value { color: #60a5fa; }
+.att-stat-card.percent .att-stat-value { color: #a78bfa; }
+
+/* ============================================
+   INTERNSHIP SELECTOR
+   ============================================ */
+.att-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.att-select {
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  min-width: 200px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.att-select:focus {
+  outline: none;
+  border-color: #60a5fa;
+}
+
+.att-select option {
+  background: #1a1a2e;
+  color: #fff;
+}
+
+/* ============================================
+   HISTORY TABLE
+   ============================================ */
+.att-history {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.att-history-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.att-history-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.att-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.att-table thead {
+  background: rgba(255,255,255,0.03);
+}
+
+.att-table th {
+  padding: 14px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.4);
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.att-table td {
+  padding: 14px 20px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.att-table tbody tr {
+  transition: background .2s;
+}
+
+.att-table tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.att-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.att-status-dot.present {
+  background: rgba(52,211,153,0.12);
+  color: #34d399;
+}
+
+.att-status-dot.absent {
+  background: rgba(248,113,113,0.12);
+  color: #f87171;
+}
+
+.att-status-dot.late {
+  background: rgba(251,191,36,0.12);
+  color: #fbbf24;
+}
+
+.att-status-dot.leave {
+  background: rgba(96,165,250,0.12);
+  color: #60a5fa;
+}
+
+.att-time-cell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.att-hours-cell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #60a5fa !important;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.att-empty {
+  text-align: center;
+  padding: 64px 24px;
+  color: rgba(255,255,255,0.4);
+}
+
+.att-empty-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.att-empty h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  margin: 0 0 6px;
+}
+
+.att-empty p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Toast */
+.att-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  z-index: 9999;
+  animation: att-toast-in .3s ease;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.att-toast.success {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.att-toast.error {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+@keyframes att-toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .att-page { padding: 16px; }
+  .att-checkin-hero { grid-template-columns: 1fr; }
+  .att-stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .att-stats { grid-template-columns: repeat(2, 1fr); }
+  .att-table th, .att-table td { padding: 10px 12px; font-size: 12px; }
+  .att-live-time { font-size: 36px; }
+}

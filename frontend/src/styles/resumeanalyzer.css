@@ -1,0 +1,438 @@
+/* ── Resume Analyzer Page Styles ─────────────────────────────────── */
+
+.ra-page {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* ── Header ── */
+.ra-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.ra-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.ra-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.ra-subtitle {
+  color: #6c757d;
+  font-size: 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── Upload Card ── */
+.ra-upload-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 60px rgba(102, 126, 234, 0.12) !important;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ra-card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white;
+  padding: 1.4rem 2rem !important;
+  border: none !important;
+}
+
+.ra-card-header h5 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Drop Zone */
+.ra-dropzone {
+  border: 2.5px dashed #c5d0ea;
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+  position: relative;
+}
+
+.ra-dropzone:hover,
+.ra-dropzone.dragover {
+  border-color: #667eea;
+  background: linear-gradient(135deg, #eef1ff 0%, #e8edff 100%);
+  transform: scale(1.01);
+}
+
+.ra-dropzone-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.ra-dropzone-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.3rem;
+}
+
+.ra-dropzone-hint {
+  font-size: 0.82rem;
+  color: #9aa5b8;
+}
+
+.ra-file-chosen {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: white;
+  border: 2px solid #667eea;
+  border-radius: 12px;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #667eea;
+  animation: slideInUp 0.3s ease;
+}
+
+/* Internship selector */
+.ra-select-label {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Analyze button */
+.ra-analyze-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  padding: 0.9rem 2rem !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: white !important;
+  width: 100%;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.35) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.ra-analyze-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 35px rgba(102, 126, 234, 0.45) !important;
+}
+
+.ra-analyze-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Analyzing overlay animation */
+.ra-analyzing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #eef1ff, #e8edff);
+  border-radius: 12px;
+  font-weight: 600;
+  color: #667eea;
+  animation: pulse-bg 1.5s ease infinite;
+}
+
+@keyframes pulse-bg {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ── Results Section ── */
+.ra-results {
+  animation: slideInUp 0.5s ease;
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Circular progress ring */
+.ra-ring-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.ra-ring-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin-bottom: 1rem;
+}
+
+.ra-ring-svg {
+  transform: rotate(-90deg);
+  width: 180px;
+  height: 180px;
+}
+
+.ra-ring-bg {
+  fill: none;
+  stroke: #e9ecef;
+  stroke-width: 14;
+}
+
+.ra-ring-fill {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ra-ring-percent-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ra-percent-number {
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.ra-percent-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0.2rem;
+}
+
+.ra-match-label {
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ra-match-stat {
+  font-size: 0.85rem;
+  color: #6c757d;
+  text-align: center;
+}
+
+/* Color themes by score */
+.ra-excellent  { color: #10b981; }
+.ra-good       { color: #3b82f6; }
+.ra-moderate   { color: #f59e0b; }
+.ra-low        { color: #ef4444; }
+
+.ra-stroke-excellent { stroke: #10b981; }
+.ra-stroke-good      { stroke: #3b82f6; }
+.ra-stroke-moderate  { stroke: #f59e0b; }
+.ra-stroke-low       { stroke: #ef4444; }
+
+/* Skill sections */
+.ra-skills-section {
+  margin-bottom: 1.5rem;
+}
+
+.ra-skills-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ra-skill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ra-skill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  animation: badgeIn 0.4s ease both;
+}
+
+@keyframes badgeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.ra-skill-badge-matched {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.ra-skill-badge-missing {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.ra-skill-badge-extra {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  color: #1e3a8a;
+  border: 1px solid #93c5fd;
+}
+
+.ra-empty-skills {
+  font-size: 0.85rem;
+  color: #9aa5b8;
+  font-style: italic;
+}
+
+/* Recommendation box */
+.ra-recommendation {
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.6;
+  border-left: 4px solid;
+  animation: slideInUp 0.6s ease;
+}
+
+.ra-rec-excellent { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+.ra-rec-good      { background: #eff6ff; border-color: #3b82f6; color: #1e3a8a; }
+.ra-rec-moderate  { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+.ra-rec-low       { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+
+/* Stats row */
+.ra-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ra-stat-box {
+  background: white;
+  border-radius: 14px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.ra-stat-number {
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.ra-stat-desc {
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-top: 0.2rem;
+  font-weight: 500;
+}
+
+/* How it works */
+.ra-how-it-works {
+  background: white;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.ra-how-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #2c3e50;
+  margin-bottom: 1.2rem;
+}
+
+.ra-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.ra-step:last-child { margin-bottom: 0; }
+
+.ra-step-num {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ra-step-text strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #2c3e50;
+  margin-bottom: 0.1rem;
+}
+
+.ra-step-text span {
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ra-title { font-size: 1.7rem; }
+  .ra-ring-container { width: 150px; height: 150px; }
+  .ra-ring-svg { width: 150px; height: 150px; }
+  .ra-percent-number { font-size: 2rem; }
+  .ra-stats-grid { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+}
